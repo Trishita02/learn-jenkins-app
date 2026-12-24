@@ -17,7 +17,7 @@ pipeline {
             steps {
                 sh 'npm --version'
                 sh 'node --version'
-                sh 'npm ci'
+                sh 'CI=true npm test -- --watchAll=false'
             }
         }
     }

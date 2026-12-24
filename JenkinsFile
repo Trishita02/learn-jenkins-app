@@ -2,25 +2,42 @@ pipeline {
     agent any
 
     stages {
-        stage('wihtout docker') {
-            steps {
-                sh 'echo "node installed"'
-            }
-        }
-        stage('with docker') {
+        stage('Build') {
             agent {
                 docker {
-                    image 'node:24-alpine'
+                    image 'node:18-alpine'
                     reuseNode true
                 }
             }
             steps {
-                sh 'npm --version'
-                sh 'node --version'
-                sh 'CI=true npm test -- --watchAll=false'
+                sh '''
+                    ls -la
+                    node --version
+                    npm --version
+                    npm ci
+                    npm run build
+                    ls -la
+                '''
+            }
+        }
+
+        stage('Test') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    reuseNode true
+                }
+            }
+
+            steps {
+                sh '''
+                    test -f build/index.html
+                    npm test
+                '''
             }
         }
     }
+
     post {
         always {
             junit 'test-results/junit.xml'

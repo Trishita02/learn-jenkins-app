@@ -1,0 +1,21 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('wihtout docker') {
+            steps {
+                sh 'echo "npm install"'
+            }
+        }
+        stage('with docker') {
+            agent {
+                docker {
+                    image 'node:24-alpine'
+                }
+            }
+            steps {
+                sh 'npm --version'
+            }
+        }
+    }
+}

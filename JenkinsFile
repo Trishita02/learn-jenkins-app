@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('wihtout docker') {
             steps {
-                sh 'echo "npm install"'
+                sh 'echo "node installed"'
             }
         }
         stage('with docker') {
@@ -15,6 +15,7 @@ pipeline {
             }
             steps {
                 sh 'npm --version'
+                sh 'node --version'
             }
         }
     }
